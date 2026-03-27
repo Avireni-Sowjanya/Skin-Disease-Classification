@@ -1,0 +1,52 @@
+classification dataset link: https://www.kaggle.com/datasets/sayedhossainjobayer/skin-diseases-identification
+detection dataset link:
+https://universe.roboflow.com/projects-2526/skin-chbs3/dataset/1
+
+1. Dataset Preparation
+       	Collect Dataset - Skin Disease Data
+       	For classification branch → images with class labels 
+       	For YOLO branch → bounding box annotations in YOLO format (.txt) for localizing fracture regions.
+       	Split into train/val - 70/30.
+2. Visualization 
+      	Class labels in bar graph 
+      	Sample Label images
+3.  Preprocessing
+	ImageData Augmentation      	
+		Resize, normalize, augment images. 
+      	
+      	Create data.yaml for YOLO (paths + class names).
+      	Maintain parallel datasets:
+      	Classification input → image + label.
+      	YOLO input → image + bounding box labels.
+4. Model Training
+   	A. Classification Branch
+     		Train TL Models: VGG16, ResNet50, InceptionV3, DenseNet121
+     		Extension Model : Xception, ConvneXt and Ensemble
+   	B. Extension YOLO Based Classification
+     		Train fracture detection using YOLOv5, YOLOv8, YOLOv9, YOLOv11.
+     		Each YOLO model learns both where is and what type (class).
+
+5. Evaluation
+    	Classification Models: Accuracy, Precision, Recall, F1-score, Confusion Matrix,
+    	YOLO Models: mAP (mean average precision), Precision, Recall
+    	Compare YOLO versions for best detection performance.
+6. Inference Pipeline
+    	Input: image.
+    	Output:
+    	Bounding box on  Images (Detection)
+    	Predicted type (from ensemble classification).
+7. Flask Web App
+
+   	Frontend (HTML):
+   		Input form for  Uploads image.
+   	Backend (Flask):
+   		YOLO used here (detection & localization).
+   		Classification ensemble confirms type.
+   		Show results: image with bounding box + predicted class + confidence.
+
+Extension: 
+---------
+In the base paper, the author mentioned to use VGG16, ResNet, Inception, DenseNet  for analysis Brain Tumor MRI images
+As an extension we have applied Xception and Ensemble of model for analysis the dataset, along with the we applied Yolo family for detecting the abnormalities in image,
+Furthermore, we employed XAI techniques GradCAM to generate heatmaps which highlights the important region of the image that contributes to the way a model performs as it does. .
+Along with this extension we used Flask Framework for UI for user provides input for prediction using trained models for dataset
